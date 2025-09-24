@@ -17,8 +17,10 @@ int	ft_printf(const char *format, ...)
 	va_list	args;
 	int		count;
 
-	va_start(args, format);
 	count = 0;
+	if (!format)
+		return (-1);
+	va_start(args, format);
 	while (*format)
 	{
 		if (*format == '%')

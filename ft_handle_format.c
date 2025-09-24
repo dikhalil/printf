@@ -21,12 +21,12 @@ int	ft_handle_format(va_list args, const char format)
 		count += ft_putchr_o(va_arg(args, int));
 	else if (format == 's')
 		count += ft_putstr_o(va_arg(args, char *));
-	else if (format == 'd' || format == 'u')
+	else if (format == 'd' || format == 'u' || format == 'i')
 	{
-		if (format == 'd')
+		if (format == 'd' || format == 'i')
 			count += ft_putnbr_o((long)va_arg(args, int));
 		else
-			count += ft_putnbr_o((long)va_arg(args, unsigned int));
+			count += ft_putnbr_o(va_arg(args, unsigned long));
 	}
 	else if (format == 'x' || format == 'X')
 		count += ft_puthex(va_arg(args, unsigned int), format);
