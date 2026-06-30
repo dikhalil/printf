@@ -26,7 +26,7 @@ int	ft_handle_format(va_list args, const char format)
 		if (format == 'd' || format == 'i')
 			count += ft_putnbr_o((long)va_arg(args, int));
 		else
-			count += ft_putnbr_o(va_arg(args, unsigned long));
+			count += ft_putnbr_o(va_arg(args, unsigned int));
 	}
 	else if (format == 'x' || format == 'X')
 		count += ft_puthex(va_arg(args, unsigned int), format);
